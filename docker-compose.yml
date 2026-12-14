@@ -1,0 +1,48 @@
+# docker compose up --build   ->  dashboard http://localhost:8501 | API docs http://localhost:8000/docs
+# Results (figures, tables, RESULTS.md, TEST_REPORT.md) are written to ./reports on your machine.
+x-db-env: &db-env
+  DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-churnshield}:${POSTGRES_PASSWORD:-churnshield}@db:5432/${POSTGRES_DB:-churnshield}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-churnshield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-churnshield}
+      POSTGRES_DB: ${POSTGRES_DB:-churnshield}
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-churnshield} -d ${POSTGRES_DB:-churnshield}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  pipeline:            # one-shot job: load data, simulate campaign, train models, score, optimise, A/B
+    build: .
+    command: python -m churnshield.pipeline run-all
+    environment: *db-env
+    depends_on: { db: { condition: service_healthy } }
+    volumes: [./models:/app/models, ./reports:/app/reports]
+
+  api:
+    build: .
+    environment: *db-env
+    ports: ["8000:8000"]
+    depends_on: { pipeline: { condition: service_completed_successfully } }
+    volumes: [./models:/app/models, ./reports:/app/reports]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  dashboard:
+    build: .
+    command: streamlit run src/churnshield/dashboard/app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    environment: { API_URL: "http://api:8000" }
+    ports: ["8501:8501"]
+    depends_on: { api: { condition: service_healthy } }
+
+volumes:
+  pgdata:
