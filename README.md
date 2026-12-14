@@ -138,3 +138,45 @@ src/churnshield/  config, db, repository, data_prep, treatments, causal, churn_m
                   scoring, optimizer, abtest, pipeline, reporting, api/, dashboard/
 sql/  schema.sql  tests/  docs/ (architecture, API, presentation outline)  scripts/  reports/ (saved results)
 ```
+
+---
+
+## Windows quick start (PowerShell)
+
+**Demo video:** _add the link here after recording_
+
+1. **Prerequisites:** Python 3.11 or 3.12 and PostgreSQL 16 (native install or Docker).
+2. **Create the environment**
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+   If `causalml` fails to build, remove the `econml` and `causalml` lines from `requirements.txt` and rerun. The project then skips the cross-check.
+3. **Create the database once** (native PostgreSQL; use the `postgres` password you set at install):
+   ```powershell
+   $psql = "C:\Program Files\PostgreSQL\16\bin\psql.exe"
+   & $psql -U postgres -c "CREATE USER churnshield WITH PASSWORD 'churnshield';"
+   & $psql -U postgres -c "CREATE DATABASE churnshield OWNER churnshield;"
+   ```
+   With Docker instead: `docker compose up -d db`.
+4. **Check the connection**
+   ```powershell
+   $env:PYTHONPATH = "src"
+   python -c "from churnshield import db; print('DB reachable:', db.db_available())"
+   ```
+5. **Run everything (about 1 minute).** This also runs the tests and saves all results to `reports/`:
+   ```powershell
+   python -m churnshield.pipeline run-all
+   ```
+6. **Start the API and the dashboard** in two separate terminals (each needs the venv and `$env:PYTHONPATH = "src"`):
+   ```powershell
+   uvicorn churnshield.api.main:app --port 8000
+   streamlit run src\churnshield\dashboard\app.py
+   ```
+   Dashboard: http://localhost:8501 · API docs: http://localhost:8000/docs
+7. **Results** are in `reports\` (`RESULTS.md`, `TEST_REPORT.md`, `figures\`, `tables\`).
+
+Troubleshooting: if the database connection fails, set
+`$env:DATABASE_URL = "postgresql+psycopg2://USER:PASSWORD@localhost:5432/churnshield"`
+with your own credentials.

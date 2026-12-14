@@ -1,13 +1,13 @@
 {
-  "finished_utc": "2026-12-11T03:58:10+00:00",
-  "seconds": 49.4,
+  "finished_utc": "2026-12-13T18:47:58+00:00",
+  "seconds": 99.5,
   "seed": 42,
   "budget": 10000.0,
-  "python": "3.12.3",
+  "python": "3.14.3",
   "dataset": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
   "libraries": {
-    "pandas": "3.0.6",
-    "numpy": "2.5.4",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
     "sklearn": "1.9.1",
     "lightgbm": "4.7.0",
     "pulp": "2.9.0"

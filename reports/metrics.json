@@ -197,7 +197,7 @@
         "qini_coefficient": 0.002135218638030847,
         "mean_predicted_uplift": 0.07920629701245377,
         "top20_estimated_uplift": 0.10151248759327133,
-        "top20_predicted_uplift": 0.25103368189289554,
+        "top20_predicted_uplift": 0.2510336818928956,
         "overall_estimated_uplift": 0.0970481557569651,
         "churn_risk_qini_coefficient": 0.024035653712911685,
         "estimated_total_retained_if_all_treated": 106.46182686539063
@@ -230,7 +230,7 @@
             "n": 219,
             "se": 0.08914642457298687,
             "bin": 4,
-            "estimated_uplift": 0.11363444625079042,
+            "estimated_uplift": 0.11363444625079039,
             "mean_predicted_uplift": 0.02634673805984841
           },
           {
@@ -332,7 +332,7 @@
             "n": 281,
             "se": 0.057498958935686635,
             "bin": 3,
-            "estimated_uplift": 0.023030691828448812,
+            "estimated_uplift": 0.02303069182844881,
             "mean_predicted_uplift": 0.13538781642543582
           },
           {
@@ -460,8 +460,8 @@
       "offer": "autopay",
       "n_test": 1409,
       "cv_qini": {
-        "t_learner": -0.003749151421955322,
-        "x_learner": -0.0036251994798851897
+        "t_learner": -0.0037491514219553214,
+        "x_learner": -0.003625199479885189
       },
       "n_train": 5634,
       "validated": false,
@@ -475,7 +475,7 @@
             "n": 282,
             "se": 0.06878746861451127,
             "bin": 1,
-            "estimated_uplift": -0.017637055644752455,
+            "estimated_uplift": -0.017637055644752462,
             "mean_predicted_uplift": 0.17641939469006135
           },
           {
@@ -508,13 +508,13 @@
           }
         ],
         "n_treated": 609,
-        "qini_coefficient": 0.00496969428071037,
+        "qini_coefficient": 0.004969694280710369,
         "mean_predicted_uplift": 0.03881614017016451,
-        "top20_estimated_uplift": -0.01594808976522422,
+        "top20_estimated_uplift": -0.015948089765224212,
         "top20_predicted_uplift": 0.1766624539531472,
         "overall_estimated_uplift": -0.016622052420832277,
         "churn_risk_qini_coefficient": -0.006942854420743496,
-        "estimated_total_retained_if_all_treated": -23.420471860952684
+        "estimated_total_retained_if_all_treated": -23.42047186095269
       },
       "x_learner": {
         "n_test": 1409,
@@ -530,7 +530,7 @@
             "n": 282,
             "se": 0.06405523239420369,
             "bin": 2,
-            "estimated_uplift": 0.04456908041064098,
+            "estimated_uplift": 0.04456908041064096,
             "mean_predicted_uplift": 0.052133879372952614
           },
           {
@@ -1064,9 +1064,9 @@
     {
       "segment": "Persuadable",
       "n": 624,
-      "avg_p_churn": 0.35837634731052304,
+      "avg_p_churn": 0.35837634731052337,
       "avg_best_uplift": 0.1467907074207135,
-      "total_best_net": 23520.48619849249
+      "total_best_net": 23520.486198492526
     },
     {
       "segment": "Not Eligible",
@@ -1078,9 +1078,9 @@
     {
       "segment": "Sure Thing",
       "n": 98,
-      "avg_p_churn": 0.11814649514702148,
+      "avg_p_churn": 0.11814649514702147,
       "avg_best_uplift": 0.005463573915552599,
-      "total_best_net": 44.77218808956105
+      "total_best_net": 44.772188089561055
     },
     {
       "segment": "Sleeping Dog",
@@ -1092,7 +1092,7 @@
     {
       "segment": "Lost Cause",
       "n": 45,
-      "avg_p_churn": 0.5287659547578326,
+      "avg_p_churn": 0.5287659547578325,
       "avg_best_uplift": 0.008034743948368119,
       "total_best_net": 27.16669052834933
     }

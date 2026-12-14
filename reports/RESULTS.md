@@ -1,6 +1,6 @@
 # ChurnShield results
 
-_Generated 2026-12-11 03:57 UTC Â· seed 42 Â· dataset `WA_Fn-UseC_-Telco-Customer-Churn.csv`
+_Generated 2026-12-13 18:47 UTC · seed 42 · dataset `WA_Fn-UseC_-Telco-Customer-Churn.csv`
 (7,043 real customers; **no synthetic data is used in modelling**)._
 
 ## 1. Churn prediction (LightGBM, held-out 20% test split)
@@ -35,7 +35,7 @@ chance in cross-validation AND on the held-out set; unvalidated offers are never
 | autopay | x_learner | False | -0.004 | 0.005 | 0.007 | 0.004 | -0.007 | -0.010 | -0.017 |
 
 ## 4. Cross-check against EconML and CausalML
-Versions: {"econml": "0.17.1", "causalml": "0.18.0"}  Â·  status: {"autopay": {"econml": "ok", "causalml": "ok"}, "support_bundle": {"econml": "ok", "causalml": "ok"}, "contract_incentive": {"econml": "ok", "causalml": "ok"}}
+Versions: {"econml": "0.17.1", "causalml": "0.18.0"}  ·  status: {"autopay": {"econml": "ok", "causalml": "ok"}, "support_bundle": {"econml": "ok", "causalml": "ok"}, "contract_incentive": {"econml": "ok", "causalml": "ok"}}
 
 | offer_id | implementation | qini_coefficient | top20_estimated_uplift | spearman_vs_ours_x | spearman_vs_ours_t |
 |---|---|---|---|---|---|
@@ -101,4 +101,4 @@ Simulated from effects estimated on the real data (not hand-set); it tests the e
   (0.05, 0.95)); other customers are "Not Eligible" for that offer.
 * The A/B stage is a simulation unless fed real experiment data.
 
-Figures: `reports/figures/` Â· tables: `reports/tables/` Â· tests: `reports/TEST_REPORT.md`
+Figures: `reports/figures/` · tables: `reports/tables/` · tests: `reports/TEST_REPORT.md`

@@ -1,37 +1,37 @@
 ......................................                                   [100%]
-=============================== warnings summary ===============================
+============================== warnings summary ===============================
 tests/test_api.py::test_health_and_offers
-  /usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  C:\Users\jaswa\Downloads\churnshield\churnshield\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================================ tests coverage ================================
-_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.3-final-0 _______________
 
 Name                                    Stmts   Miss  Cover
 -----------------------------------------------------------
-src/churnshield/__init__.py                 0      0   100%
-src/churnshield/abtest.py                  75      4    95%
-src/churnshield/api/__init__.py             0      0   100%
-src/churnshield/api/main.py               162     34    79%
-src/churnshield/api/schemas.py             71      0   100%
-src/churnshield/causal.py                  67      2    97%
-src/churnshield/churn_model.py             45     24    47%
-src/churnshield/config.py                  36      0   100%
-src/churnshield/crosscheck.py              64     10    84%
-src/churnshield/dashboard/__init__.py       0      0   100%
-src/churnshield/dashboard/app.py          214    214     0%
-src/churnshield/data_prep.py               70      1    99%
-src/churnshield/db.py                      66     32    52%
-src/churnshield/economics.py               15      0   100%
-src/churnshield/optimizer.py               62      3    95%
-src/churnshield/pipeline.py               199    166    17%
-src/churnshield/reporting.py              138    138     0%
-src/churnshield/repository.py              10      0   100%
-src/churnshield/scoring.py                 44      0   100%
-src/churnshield/treatments.py              28      2    93%
-src/churnshield/uplift.py                  80     13    84%
+src\churnshield\__init__.py                 0      0   100%
+src\churnshield\abtest.py                  75      4    95%
+src\churnshield\api\__init__.py             0      0   100%
+src\churnshield\api\main.py               162     34    79%
+src\churnshield\api\schemas.py             71      0   100%
+src\churnshield\causal.py                  67      2    97%
+src\churnshield\churn_model.py             45     24    47%
+src\churnshield\config.py                  36      0   100%
+src\churnshield\crosscheck.py              64     10    84%
+src\churnshield\dashboard\__init__.py       0      0   100%
+src\churnshield\dashboard\app.py          214    214     0%
+src\churnshield\data_prep.py               70      1    99%
+src\churnshield\db.py                      66     32    52%
+src\churnshield\economics.py               15      0   100%
+src\churnshield\optimizer.py               62      3    95%
+src\churnshield\pipeline.py               199    166    17%
+src\churnshield\reporting.py              138    138     0%
+src\churnshield\repository.py              10      0   100%
+src\churnshield\scoring.py                 44      0   100%
+src\churnshield\treatments.py              28      2    93%
+src\churnshield\uplift.py                  80     13    84%
 -----------------------------------------------------------
 TOTAL                                    1446    643    56%
-Coverage XML written to file /home/claude/churnshield/reports/coverage.xml
-38 passed, 1 warning in 12.32s
+Coverage XML written to file C:\Users\jaswa\Downloads\churnshield\churnshield\reports\coverage.xml
+38 passed, 1 warning in 21.15s
