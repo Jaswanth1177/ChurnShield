@@ -1,0 +1,1100 @@
+{
+  "churn_model": {
+    "brier": 0.13599377116268693,
+    "n_test": 1409,
+    "pr_auc": 0.6567500396345602,
+    "best_f1": 0.6373626373626374,
+    "n_train": 5634,
+    "roc_auc": 0.8469981141336641,
+    "log_loss": 0.4204233489876197,
+    "lift_at_20pct": 2.5071174377224197,
+    "best_iteration": 76,
+    "recall_at_20pct": 0.5,
+    "test_prevalence": 0.2654364797728886,
+    "best_f1_threshold": 0.35498011635608917,
+    "feature_importance": {
+      "tenure": 3141.1,
+      "price_drift": 356.3,
+      "total_charges": 1435.3,
+      "is_new_customer": 249.1,
+      "monthly_charges": 2036.3,
+      "online_security": 289.1,
+      "charge_per_addon": 1175.7,
+      "streaming_movies": 426.6,
+      "paperless_billing": 577.6,
+      "contract__one_year": 631.6,
+      "contract__two_year": 1588.6,
+      "internet_service__no": 337.6,
+      "contract__month_to_month": 11755.0,
+      "internet_service__fiber_optic": 2265.8,
+      "payment_method__electronic_check": 946.2
+    },
+    "precision_at_20pct": 0.6654804270462633,
+    "baseline_logreg_pr_auc": 0.6540714609990649,
+    "baseline_logreg_roc_auc": 0.8457774677723527,
+    "baseline_prevalence_pr_auc": 0.2654364797728886
+  },
+  "causal_effects": {
+    "autopay": {
+      "n": 7043,
+      "dr_ci": [
+        -0.04037302485403124,
+        0.0009640714719013448
+      ],
+      "ipw_ci": [
+        -0.05729417980998773,
+        0.002885109721976621
+      ],
+      "overlap": {
+        "share_above_clip": 0.0,
+        "share_below_clip": 0.0,
+        "propensity_quantiles": {
+          "0.5": 0.4135756082483047,
+          "0.05": 0.12429446363198521,
+          "0.25": 0.2686566673704688,
+          "0.75": 0.5956056945986254,
+          "0.95": 0.8099609370535946
+        },
+        "share_outside_support": 0.0
+      },
+      "naive_ci": [
+        -0.20660229040475098,
+        -0.16725055983113735
+      ],
+      "dr_effect": -0.01970447669106495,
+      "n_treated": 3066,
+      "ipw_effect": -0.027204535044005555,
+      "n_untreated": 3977,
+      "naive_effect": -0.18692642511794416,
+      "churn_rate_treated": 0.1598173515981735,
+      "observed_treatment": "payment_method contains 'automatic'",
+      "churn_rate_untreated": 0.34674377671611767
+    },
+    "support_bundle": {
+      "n": 5517,
+      "dr_ci": [
+        -0.10184777640243392,
+        -0.0529572501911296
+      ],
+      "ipw_ci": [
+        -0.1584800102719932,
+        -0.09548083353299296
+      ],
+      "overlap": {
+        "share_above_clip": 0.00018125793003443902,
+        "share_below_clip": 0.04930215696936741,
+        "propensity_quantiles": {
+          "0.5": 0.2906289534010977,
+          "0.05": 0.0508872426555567,
+          "0.25": 0.12833287652131892,
+          "0.75": 0.5968339062781872,
+          "0.95": 0.8738370837745407
+        },
+        "share_outside_support": 0.04948341489940185
+      },
+      "naive_ci": [
+        -0.2872918737185802,
+        -0.24209078918332513
+      ],
+      "dr_effect": -0.07740251329678176,
+      "n_treated": 2044,
+      "ipw_effect": -0.1269804219024931,
+      "n_untreated": 3473,
+      "naive_effect": -0.2646913314509527,
+      "churn_rate_treated": 0.15166340508806261,
+      "observed_treatment": "tech_support == 'Yes'",
+      "churn_rate_untreated": 0.4163547365390153
+    },
+    "contract_incentive": {
+      "n": 7043,
+      "dr_ci": [
+        -0.2046097350331383,
+        -0.159382375078737
+      ],
+      "ipw_ci": [
+        -0.24112946364715482,
+        -0.1901460604355213
+      ],
+      "overlap": {
+        "share_above_clip": 0.15660939940366322,
+        "share_below_clip": 0.23938662501774813,
+        "propensity_quantiles": {
+          "0.5": 0.3901240313441223,
+          "0.05": 0.00978951048649313,
+          "0.25": 0.05422521593076639,
+          "0.75": 0.8599288437300234,
+          "0.95": 0.9850456688944241
+        },
+        "share_outside_support": 0.39599602442141135
+      },
+      "naive_ci": [
+        -0.3774077169556669,
+        -0.3416848213304198
+      ],
+      "dr_effect": -0.18199605505593766,
+      "n_treated": 3168,
+      "ipw_effect": -0.21563776204133805,
+      "n_untreated": 3875,
+      "naive_effect": -0.35954626914304333,
+      "churn_rate_treated": 0.06755050505050506,
+      "observed_treatment": "contract in ('One year','Two year')",
+      "churn_rate_untreated": 0.4270967741935484
+    }
+  },
+  "uplift": {
+    "support_bundle": {
+      "offer": "support_bundle",
+      "n_test": 1097,
+      "cv_qini": {
+        "t_learner": 0.009110506531190641,
+        "x_learner": 0.008633467956013583
+      },
+      "n_train": 4420,
+      "validated": true,
+      "n_treated_train": 1649,
+      "selected_learner": "t_learner",
+      "observed_treatment": "tech_support == 'Yes'",
+      "t_learner": {
+        "n_test": 1097,
+        "deciles": [
+          {
+            "n": 220,
+            "se": 0.08194407857123553,
+            "bin": 1,
+            "estimated_uplift": 0.10321752284166173,
+            "mean_predicted_uplift": 0.250655243340329
+          },
+          {
+            "n": 219,
+            "se": 0.0985916235970714,
+            "bin": 2,
+            "estimated_uplift": 0.16777172100160018,
+            "mean_predicted_uplift": 0.12005065447432414
+          },
+          {
+            "n": 219,
+            "se": 0.05993995622180748,
+            "bin": 3,
+            "estimated_uplift": 0.07813169862252844,
+            "mean_predicted_uplift": 0.05727980494096432
+          },
+          {
+            "n": 219,
+            "se": 0.0335759840397746,
+            "bin": 4,
+            "estimated_uplift": 0.04281351790123437,
+            "mean_predicted_uplift": 0.025166027268809326
+          },
+          {
+            "n": 220,
+            "se": 0.07299776049361632,
+            "bin": 5,
+            "estimated_uplift": 0.09329528419168474,
+            "mean_predicted_uplift": -0.05727989225467281
+          }
+        ],
+        "n_treated": 395,
+        "qini_coefficient": 0.002135218638030847,
+        "mean_predicted_uplift": 0.07920629701245377,
+        "top20_estimated_uplift": 0.10151248759327133,
+        "top20_predicted_uplift": 0.25103368189289554,
+        "overall_estimated_uplift": 0.0970481557569651,
+        "churn_risk_qini_coefficient": 0.024035653712911685,
+        "estimated_total_retained_if_all_treated": 106.46182686539063
+      },
+      "x_learner": {
+        "n_test": 1097,
+        "deciles": [
+          {
+            "n": 220,
+            "se": 0.07792548275407478,
+            "bin": 1,
+            "estimated_uplift": 0.08797921972482597,
+            "mean_predicted_uplift": 0.17366845046622686
+          },
+          {
+            "n": 219,
+            "se": 0.07415214357313216,
+            "bin": 2,
+            "estimated_uplift": 0.1773564620781056,
+            "mean_predicted_uplift": 0.10068601245190385
+          },
+          {
+            "n": 219,
+            "se": 0.051593136477861866,
+            "bin": 3,
+            "estimated_uplift": 0.05863322000637511,
+            "mean_predicted_uplift": 0.06076220522756343
+          },
+          {
+            "n": 219,
+            "se": 0.08914642457298687,
+            "bin": 4,
+            "estimated_uplift": 0.11363444625079042,
+            "mean_predicted_uplift": 0.02634673805984841
+          },
+          {
+            "n": 220,
+            "se": 0.0656395269567957,
+            "bin": 5,
+            "estimated_uplift": 0.04790324736593014,
+            "mean_predicted_uplift": -0.013591147188807875
+          }
+        ],
+        "n_treated": 395,
+        "qini_coefficient": 0.006161856878124327,
+        "mean_predicted_uplift": 0.069593529651725,
+        "top20_estimated_uplift": 0.08796514010016773,
+        "top20_predicted_uplift": 0.17388495449670924,
+        "overall_estimated_uplift": 0.0970481557569651,
+        "churn_risk_qini_coefficient": 0.024035653712911685,
+        "estimated_total_retained_if_all_treated": 106.46182686539072
+      },
+      "dr_learner": {
+        "n_test": 1097,
+        "deciles": [
+          {
+            "n": 220,
+            "se": 0.07924520969284665,
+            "bin": 1,
+            "estimated_uplift": 0.05935449570230956,
+            "mean_predicted_uplift": 0.223485832022997
+          },
+          {
+            "n": 219,
+            "se": 0.06608575937208823,
+            "bin": 2,
+            "estimated_uplift": 0.1688788046702781,
+            "mean_predicted_uplift": 0.08462725644798162
+          },
+          {
+            "n": 219,
+            "se": 0.06027524789065531,
+            "bin": 3,
+            "estimated_uplift": 0.0850687984399798,
+            "mean_predicted_uplift": 0.04949985066460593
+          },
+          {
+            "n": 219,
+            "se": 0.08773178983919575,
+            "bin": 4,
+            "estimated_uplift": 0.14357599482834782,
+            "mean_predicted_uplift": 0.02139017765349532
+          },
+          {
+            "n": 220,
+            "se": 0.06704161554866649,
+            "bin": 5,
+            "estimated_uplift": 0.028846226646945267,
+            "mean_predicted_uplift": -0.042463446657210815
+          }
+        ],
+        "n_treated": 395,
+        "qini_coefficient": 0.00010767458695407283,
+        "mean_predicted_uplift": 0.06735023714151787,
+        "top20_estimated_uplift": 0.061146752984291675,
+        "top20_predicted_uplift": 0.22400865420288346,
+        "overall_estimated_uplift": 0.0970481557569651,
+        "churn_risk_qini_coefficient": 0.024035653712911685,
+        "estimated_total_retained_if_all_treated": 106.46182686539063
+      }
+    },
+    "contract_incentive": {
+      "offer": "contract_incentive",
+      "n_test": 1409,
+      "cv_qini": {
+        "t_learner": 0.04115042735542815,
+        "x_learner": 0.03778079260384068
+      },
+      "n_train": 5634,
+      "validated": true,
+      "n_treated_train": 2532,
+      "selected_learner": "t_learner",
+      "observed_treatment": "contract in ('One year','Two year')",
+      "t_learner": {
+        "n_test": 1409,
+        "deciles": [
+          {
+            "n": 282,
+            "se": 0.08098131748322737,
+            "bin": 1,
+            "estimated_uplift": 0.44165664881117367,
+            "mean_predicted_uplift": 0.49920106081865767
+          },
+          {
+            "n": 282,
+            "se": 0.10142606485087956,
+            "bin": 2,
+            "estimated_uplift": 0.16662438801984072,
+            "mean_predicted_uplift": 0.2755851858366407
+          },
+          {
+            "n": 281,
+            "se": 0.057498958935686635,
+            "bin": 3,
+            "estimated_uplift": 0.023030691828448812,
+            "mean_predicted_uplift": 0.13538781642543582
+          },
+          {
+            "n": 282,
+            "se": 0.02918457850032086,
+            "bin": 4,
+            "estimated_uplift": 0.08215133542174069,
+            "mean_predicted_uplift": 0.08505904365820094
+          },
+          {
+            "n": 282,
+            "se": 0.04797313111367995,
+            "bin": 5,
+            "estimated_uplift": 0.07419142864275703,
+            "mean_predicted_uplift": 0.03368648640443016
+          }
+        ],
+        "n_treated": 636,
+        "qini_coefficient": 0.03731321781212668,
+        "mean_predicted_uplift": 0.20583388037615583,
+        "top20_estimated_uplift": 0.440116208690919,
+        "top20_predicted_uplift": 0.4996804188986824,
+        "overall_estimated_uplift": 0.15762635646297268,
+        "churn_risk_qini_coefficient": 0.04072255075878544,
+        "estimated_total_retained_if_all_treated": 222.09553625632873
+      },
+      "x_learner": {
+        "n_test": 1409,
+        "deciles": [
+          {
+            "n": 282,
+            "se": 0.08032499934968852,
+            "bin": 1,
+            "estimated_uplift": 0.38454000974549585,
+            "mean_predicted_uplift": 0.2353651672501326
+          },
+          {
+            "n": 282,
+            "se": 0.10262998441626228,
+            "bin": 2,
+            "estimated_uplift": 0.1685065145721078,
+            "mean_predicted_uplift": 0.17149930684405637
+          },
+          {
+            "n": 281,
+            "se": 0.05945039157748817,
+            "bin": 3,
+            "estimated_uplift": 0.11198378324804494,
+            "mean_predicted_uplift": 0.12089598634707838
+          },
+          {
+            "n": 282,
+            "se": 0.04596168154793759,
+            "bin": 4,
+            "estimated_uplift": 0.08078392251817586,
+            "mean_predicted_uplift": 0.07610130365867036
+          },
+          {
+            "n": 282,
+            "se": 0.02848585901580383,
+            "bin": 5,
+            "estimated_uplift": 0.04215569913453221,
+            "mean_predicted_uplift": 0.024364225496422327
+          }
+        ],
+        "n_treated": 636,
+        "qini_coefficient": 0.034511580969146624,
+        "mean_predicted_uplift": 0.12564856854494424,
+        "top20_estimated_uplift": 0.3867173377764928,
+        "top20_predicted_uplift": 0.23547344547445853,
+        "overall_estimated_uplift": 0.15762635646297268,
+        "churn_risk_qini_coefficient": 0.04072255075878544,
+        "estimated_total_retained_if_all_treated": 222.09553625632861
+      },
+      "dr_learner": {
+        "n_test": 1409,
+        "deciles": [
+          {
+            "n": 282,
+            "se": 0.06990441106864206,
+            "bin": 1,
+            "estimated_uplift": 0.4728924722929141,
+            "mean_predicted_uplift": 0.47572677573596966
+          },
+          {
+            "n": 282,
+            "se": 0.1007621119530228,
+            "bin": 2,
+            "estimated_uplift": 0.16810246245329752,
+            "mean_predicted_uplift": 0.2850483869815548
+          },
+          {
+            "n": 281,
+            "se": 0.07351226888179867,
+            "bin": 3,
+            "estimated_uplift": 0.04262114997729184,
+            "mean_predicted_uplift": 0.13454407469353968
+          },
+          {
+            "n": 282,
+            "se": 0.02836247919308403,
+            "bin": 4,
+            "estimated_uplift": 0.06303350270102102,
+            "mean_predicted_uplift": 0.07140656538644267
+          },
+          {
+            "n": 282,
+            "se": 0.0445730479609331,
+            "bin": 5,
+            "estimated_uplift": 0.04107437500918408,
+            "mean_predicted_uplift": 0.016019275309731882
+          }
+        ],
+        "n_treated": 636,
+        "qini_coefficient": 0.0419011159680497,
+        "mean_predicted_uplift": 0.19659302196703177,
+        "top20_estimated_uplift": 0.4718429359734342,
+        "top20_predicted_uplift": 0.47611007826351837,
+        "overall_estimated_uplift": 0.15762635646297268,
+        "churn_risk_qini_coefficient": 0.04072255075878544,
+        "estimated_total_retained_if_all_treated": 222.0955362563288
+      }
+    },
+    "autopay": {
+      "offer": "autopay",
+      "n_test": 1409,
+      "cv_qini": {
+        "t_learner": -0.003749151421955322,
+        "x_learner": -0.0036251994798851897
+      },
+      "n_train": 5634,
+      "validated": false,
+      "n_treated_train": 2457,
+      "selected_learner": "x_learner",
+      "observed_treatment": "payment_method contains 'automatic'",
+      "t_learner": {
+        "n_test": 1409,
+        "deciles": [
+          {
+            "n": 282,
+            "se": 0.06878746861451127,
+            "bin": 1,
+            "estimated_uplift": -0.017637055644752455,
+            "mean_predicted_uplift": 0.17641939469006135
+          },
+          {
+            "n": 282,
+            "se": 0.05669600124233848,
+            "bin": 2,
+            "estimated_uplift": -0.028824945994577456,
+            "mean_predicted_uplift": 0.06802089808981648
+          },
+          {
+            "n": 281,
+            "se": 0.0350067549360855,
+            "bin": 3,
+            "estimated_uplift": 0.03815701106120856,
+            "mean_predicted_uplift": 0.017471082746631717
+          },
+          {
+            "n": 282,
+            "se": 0.035005596272055746,
+            "bin": 4,
+            "estimated_uplift": -0.015898750590237976,
+            "mean_predicted_uplift": -0.0027888224866824463
+          },
+          {
+            "n": 282,
+            "se": 0.06441169821735326,
+            "bin": 5,
+            "estimated_uplift": -0.05871226893763881,
+            "mean_predicted_uplift": -0.06511754388199577
+          }
+        ],
+        "n_treated": 609,
+        "qini_coefficient": 0.00496969428071037,
+        "mean_predicted_uplift": 0.03881614017016451,
+        "top20_estimated_uplift": -0.01594808976522422,
+        "top20_predicted_uplift": 0.1766624539531472,
+        "overall_estimated_uplift": -0.016622052420832277,
+        "churn_risk_qini_coefficient": -0.006942854420743496,
+        "estimated_total_retained_if_all_treated": -23.420471860952684
+      },
+      "x_learner": {
+        "n_test": 1409,
+        "deciles": [
+          {
+            "n": 282,
+            "se": 0.062327925816655236,
+            "bin": 1,
+            "estimated_uplift": -0.010961554972043538,
+            "mean_predicted_uplift": 0.10009800235359782
+          },
+          {
+            "n": 282,
+            "se": 0.06405523239420369,
+            "bin": 2,
+            "estimated_uplift": 0.04456908041064098,
+            "mean_predicted_uplift": 0.052133879372952614
+          },
+          {
+            "n": 281,
+            "se": 0.045509459716763116,
+            "bin": 3,
+            "estimated_uplift": -0.037036868092398895,
+            "mean_predicted_uplift": 0.023794004959598745
+          },
+          {
+            "n": 282,
+            "se": 0.048639657069142604,
+            "bin": 4,
+            "estimated_uplift": -0.011268756030063469,
+            "mean_predicted_uplift": 0.0027057126192262934
+          },
+          {
+            "n": 282,
+            "se": 0.046043469445519986,
+            "bin": 5,
+            "estimated_uplift": -0.0684845563836708,
+            "mean_predicted_uplift": -0.0244311846904496
+          }
+        ],
+        "n_treated": 609,
+        "qini_coefficient": 0.006621101906605955,
+        "mean_predicted_uplift": 0.030865097882504966,
+        "top20_estimated_uplift": -0.010122044593885677,
+        "top20_predicted_uplift": 0.10020167452530157,
+        "overall_estimated_uplift": -0.016622052420832277,
+        "churn_risk_qini_coefficient": -0.006942854420743496,
+        "estimated_total_retained_if_all_treated": -23.420471860952695
+      },
+      "dr_learner": {
+        "n_test": 1409,
+        "deciles": [
+          {
+            "n": 282,
+            "se": 0.07274264130785152,
+            "bin": 1,
+            "estimated_uplift": -0.012513405983496382,
+            "mean_predicted_uplift": 0.133681284579126
+          },
+          {
+            "n": 282,
+            "se": 0.05301913279195574,
+            "bin": 2,
+            "estimated_uplift": -0.005218537256311436,
+            "mean_predicted_uplift": 0.05405348470762709
+          },
+          {
+            "n": 281,
+            "se": 0.044441240900921684,
+            "bin": 3,
+            "estimated_uplift": 0.02556621836229879,
+            "mean_predicted_uplift": 0.02709085715585239
+          },
+          {
+            "n": 282,
+            "se": 0.039707164286207304,
+            "bin": 4,
+            "estimated_uplift": -0.062111635266302485,
+            "mean_predicted_uplift": 0.00726515607276432
+          },
+          {
+            "n": 282,
+            "se": 0.05384943483512842,
+            "bin": 5,
+            "estimated_uplift": -0.0286832981632466,
+            "mean_predicted_uplift": -0.048154068582836204
+          }
+        ],
+        "n_treated": 609,
+        "qini_coefficient": 0.003771809065670453,
+        "mean_predicted_uplift": 0.034792805160978435,
+        "top20_estimated_uplift": -0.010733153937200722,
+        "top20_predicted_uplift": 0.1338935855435034,
+        "overall_estimated_uplift": -0.016622052420832277,
+        "churn_risk_qini_coefficient": -0.006942854420743496,
+        "estimated_total_retained_if_all_treated": -23.420471860952667
+      }
+    }
+  },
+  "crosscheck": {
+    "rows": [
+      {
+        "learner": "t_learner",
+        "library": "ours",
+        "offer_id": "support_bundle",
+        "implementation": "ours_t_learner",
+        "qini_coefficient": 0.00214,
+        "spearman_vs_ours_t": 1.0,
+        "spearman_vs_ours_x": 0.79494,
+        "mean_predicted_uplift": 0.07921,
+        "top20_estimated_uplift": 0.10151
+      },
+      {
+        "learner": "x_learner",
+        "library": "ours",
+        "offer_id": "support_bundle",
+        "implementation": "ours_x_learner",
+        "qini_coefficient": 0.00616,
+        "spearman_vs_ours_t": 0.79494,
+        "spearman_vs_ours_x": 1.0,
+        "mean_predicted_uplift": 0.06959,
+        "top20_estimated_uplift": 0.08797
+      },
+      {
+        "learner": "dr_learner",
+        "library": "ours",
+        "offer_id": "support_bundle",
+        "implementation": "ours_dr_learner",
+        "qini_coefficient": 0.00011,
+        "spearman_vs_ours_t": 0.65855,
+        "spearman_vs_ours_x": 0.71904,
+        "mean_predicted_uplift": 0.06735,
+        "top20_estimated_uplift": 0.06115
+      },
+      {
+        "learner": "x_learner",
+        "library": "econml",
+        "offer_id": "support_bundle",
+        "implementation": "econml_x_learner",
+        "qini_coefficient": 0.00732,
+        "spearman_vs_ours_t": 0.79361,
+        "spearman_vs_ours_x": 0.96218,
+        "mean_predicted_uplift": 0.07157,
+        "top20_estimated_uplift": 0.13929
+      },
+      {
+        "learner": "t_learner",
+        "library": "econml",
+        "offer_id": "support_bundle",
+        "implementation": "econml_t_learner",
+        "qini_coefficient": 0.00923,
+        "spearman_vs_ours_t": 0.8719,
+        "spearman_vs_ours_x": 0.8039,
+        "mean_predicted_uplift": 0.08988,
+        "top20_estimated_uplift": 0.07663
+      },
+      {
+        "learner": "dr_learner",
+        "library": "econml",
+        "offer_id": "support_bundle",
+        "implementation": "econml_dr_learner",
+        "qini_coefficient": -0.00467,
+        "spearman_vs_ours_t": 0.62881,
+        "spearman_vs_ours_x": 0.68396,
+        "mean_predicted_uplift": 0.05491,
+        "top20_estimated_uplift": 0.00245
+      },
+      {
+        "learner": "x_learner",
+        "library": "causalml",
+        "offer_id": "support_bundle",
+        "implementation": "causalml_x_learner",
+        "qini_coefficient": 0.00616,
+        "spearman_vs_ours_t": 0.79494,
+        "spearman_vs_ours_x": 1.0,
+        "mean_predicted_uplift": 0.06959,
+        "top20_estimated_uplift": 0.08797
+      },
+      {
+        "learner": "t_learner",
+        "library": "causalml",
+        "offer_id": "support_bundle",
+        "implementation": "causalml_t_learner",
+        "qini_coefficient": 0.00214,
+        "spearman_vs_ours_t": 1.0,
+        "spearman_vs_ours_x": 0.79494,
+        "mean_predicted_uplift": 0.07921,
+        "top20_estimated_uplift": 0.10151
+      },
+      {
+        "learner": "t_learner",
+        "library": "ours",
+        "offer_id": "contract_incentive",
+        "implementation": "ours_t_learner",
+        "qini_coefficient": 0.03731,
+        "spearman_vs_ours_t": 1.0,
+        "spearman_vs_ours_x": 0.87215,
+        "mean_predicted_uplift": 0.20583,
+        "top20_estimated_uplift": 0.44012
+      },
+      {
+        "learner": "x_learner",
+        "library": "ours",
+        "offer_id": "contract_incentive",
+        "implementation": "ours_x_learner",
+        "qini_coefficient": 0.03451,
+        "spearman_vs_ours_t": 0.87215,
+        "spearman_vs_ours_x": 1.0,
+        "mean_predicted_uplift": 0.12565,
+        "top20_estimated_uplift": 0.38672
+      },
+      {
+        "learner": "dr_learner",
+        "library": "ours",
+        "offer_id": "contract_incentive",
+        "implementation": "ours_dr_learner",
+        "qini_coefficient": 0.0419,
+        "spearman_vs_ours_t": 0.8663,
+        "spearman_vs_ours_x": 0.8616,
+        "mean_predicted_uplift": 0.19659,
+        "top20_estimated_uplift": 0.47184
+      },
+      {
+        "learner": "x_learner",
+        "library": "econml",
+        "offer_id": "contract_incentive",
+        "implementation": "econml_x_learner",
+        "qini_coefficient": 0.03445,
+        "spearman_vs_ours_t": 0.85299,
+        "spearman_vs_ours_x": 0.98006,
+        "mean_predicted_uplift": 0.13505,
+        "top20_estimated_uplift": 0.37335
+      },
+      {
+        "learner": "t_learner",
+        "library": "econml",
+        "offer_id": "contract_incentive",
+        "implementation": "econml_t_learner",
+        "qini_coefficient": 0.03729,
+        "spearman_vs_ours_t": 0.94273,
+        "spearman_vs_ours_x": 0.90463,
+        "mean_predicted_uplift": 0.22165,
+        "top20_estimated_uplift": 0.48341
+      },
+      {
+        "learner": "dr_learner",
+        "library": "econml",
+        "offer_id": "contract_incentive",
+        "implementation": "econml_dr_learner",
+        "qini_coefficient": 0.03605,
+        "spearman_vs_ours_t": 0.84086,
+        "spearman_vs_ours_x": 0.84027,
+        "mean_predicted_uplift": 0.17293,
+        "top20_estimated_uplift": 0.43918
+      },
+      {
+        "learner": "x_learner",
+        "library": "causalml",
+        "offer_id": "contract_incentive",
+        "implementation": "causalml_x_learner",
+        "qini_coefficient": 0.03451,
+        "spearman_vs_ours_t": 0.87215,
+        "spearman_vs_ours_x": 1.0,
+        "mean_predicted_uplift": 0.12565,
+        "top20_estimated_uplift": 0.38672
+      },
+      {
+        "learner": "t_learner",
+        "library": "causalml",
+        "offer_id": "contract_incentive",
+        "implementation": "causalml_t_learner",
+        "qini_coefficient": 0.03731,
+        "spearman_vs_ours_t": 1.0,
+        "spearman_vs_ours_x": 0.87215,
+        "mean_predicted_uplift": 0.20583,
+        "top20_estimated_uplift": 0.44012
+      },
+      {
+        "learner": "t_learner",
+        "library": "ours",
+        "offer_id": "autopay",
+        "implementation": "ours_t_learner",
+        "qini_coefficient": 0.00497,
+        "spearman_vs_ours_t": 1.0,
+        "spearman_vs_ours_x": 0.79609,
+        "mean_predicted_uplift": 0.03882,
+        "top20_estimated_uplift": -0.01595
+      },
+      {
+        "learner": "x_learner",
+        "library": "ours",
+        "offer_id": "autopay",
+        "implementation": "ours_x_learner",
+        "qini_coefficient": 0.00662,
+        "spearman_vs_ours_t": 0.79609,
+        "spearman_vs_ours_x": 1.0,
+        "mean_predicted_uplift": 0.03087,
+        "top20_estimated_uplift": -0.01012
+      },
+      {
+        "learner": "dr_learner",
+        "library": "ours",
+        "offer_id": "autopay",
+        "implementation": "ours_dr_learner",
+        "qini_coefficient": 0.00377,
+        "spearman_vs_ours_t": 0.60873,
+        "spearman_vs_ours_x": 0.71367,
+        "mean_predicted_uplift": 0.03479,
+        "top20_estimated_uplift": -0.01073
+      },
+      {
+        "learner": "x_learner",
+        "library": "econml",
+        "offer_id": "autopay",
+        "implementation": "econml_x_learner",
+        "qini_coefficient": 0.00746,
+        "spearman_vs_ours_t": 0.7679,
+        "spearman_vs_ours_x": 0.95671,
+        "mean_predicted_uplift": 0.03369,
+        "top20_estimated_uplift": 0.04323
+      },
+      {
+        "learner": "t_learner",
+        "library": "econml",
+        "offer_id": "autopay",
+        "implementation": "econml_t_learner",
+        "qini_coefficient": 0.00974,
+        "spearman_vs_ours_t": 0.85638,
+        "spearman_vs_ours_x": 0.82489,
+        "mean_predicted_uplift": 0.04356,
+        "top20_estimated_uplift": -0.01392
+      },
+      {
+        "learner": "dr_learner",
+        "library": "econml",
+        "offer_id": "autopay",
+        "implementation": "econml_dr_learner",
+        "qini_coefficient": 0.0022,
+        "spearman_vs_ours_t": 0.64322,
+        "spearman_vs_ours_x": 0.76199,
+        "mean_predicted_uplift": 0.03296,
+        "top20_estimated_uplift": -0.0588
+      },
+      {
+        "learner": "x_learner",
+        "library": "causalml",
+        "offer_id": "autopay",
+        "implementation": "causalml_x_learner",
+        "qini_coefficient": 0.00662,
+        "spearman_vs_ours_t": 0.79609,
+        "spearman_vs_ours_x": 1.0,
+        "mean_predicted_uplift": 0.03087,
+        "top20_estimated_uplift": -0.01012
+      },
+      {
+        "learner": "t_learner",
+        "library": "causalml",
+        "offer_id": "autopay",
+        "implementation": "causalml_t_learner",
+        "qini_coefficient": 0.00497,
+        "spearman_vs_ours_t": 1.0,
+        "spearman_vs_ours_x": 0.79609,
+        "mean_predicted_uplift": 0.03882,
+        "top20_estimated_uplift": -0.01595
+      }
+    ],
+    "status": {
+      "autopay": {
+        "econml": "ok",
+        "causalml": "ok"
+      },
+      "support_bundle": {
+        "econml": "ok",
+        "causalml": "ok"
+      },
+      "contract_incentive": {
+        "econml": "ok",
+        "causalml": "ok"
+      }
+    },
+    "versions": {
+      "econml": "0.17.1",
+      "causalml": "0.18.0"
+    }
+  },
+  "strategy_comparison_default_budget": [
+    {
+      "strategy": "churn_risk",
+      "budget": 10000.0,
+      "n_targeted": 110,
+      "est_cost": 9978.681756383154,
+      "est_net": 6161.830400595247,
+      "dr_cost": 9978.681756383154,
+      "dr_gain": 7687.542532852988,
+      "dr_net": -2291.139223530166,
+      "dr_net_ci_low": -10929.492452418819,
+      "dr_net_ci_high": 6098.934267234563,
+      "dr_roi": -0.22960339646713077,
+      "dr_incremental_retained": 17.329701523262603
+    },
+    {
+      "strategy": "random",
+      "budget": 10000.0,
+      "n_targeted": 253,
+      "est_cost": 9987.999865282964,
+      "est_net": 1860.0573121610869,
+      "dr_cost": 9987.999865282964,
+      "dr_gain": 15553.950796143232,
+      "dr_net": 5565.950930860268,
+      "dr_net_ci_low": -7299.478517457433,
+      "dr_net_ci_high": 18772.202233450236,
+      "dr_roi": 0.5572638171739286,
+      "dr_incremental_retained": 25.923904660026928
+    },
+    {
+      "strategy": "uplift_greedy",
+      "budget": 10000.0,
+      "n_targeted": 379,
+      "est_cost": 9987.156975227279,
+      "est_net": 21582.60345714714,
+      "dr_cost": 9987.156975227279,
+      "dr_gain": 28755.622355567597,
+      "dr_net": 18768.465380340313,
+      "dr_net_ci_low": 910.7130614168219,
+      "dr_net_ci_high": 44582.07472412597,
+      "dr_roi": 1.8792600764055976,
+      "dr_incremental_retained": 63.472272335528714
+    },
+    {
+      "strategy": "uplift_optimal",
+      "budget": 10000.0,
+      "n_targeted": 350,
+      "est_cost": 9999.826870261142,
+      "est_net": 22083.59589023162,
+      "dr_cost": 9999.826870261142,
+      "dr_gain": 29230.923873759486,
+      "dr_net": 19231.09700349834,
+      "dr_net_ci_low": 2399.9182068346104,
+      "dr_net_ci_high": 48709.0257763576,
+      "dr_roi": 1.9231429956742967,
+      "dr_incremental_retained": 61.84237802098416
+    }
+  ],
+  "ab_experiments": [
+    {
+      "experiment_id": 1,
+      "source": "twin_simulation",
+      "strategy": "random",
+      "budget": 10000.0,
+      "seed": 42,
+      "n_targeted": 253,
+      "n_treatment": 126,
+      "n_control": 127,
+      "churn_rate_treatment": 0.1984126984126984,
+      "churn_rate_control": 0.3228346456692913,
+      "abs_churn_reduction": 0.12442194725659292,
+      "p_value": 0.024229583897032114,
+      "incremental_net_revenue": 331.9488188976411,
+      "incremental_net_revenue_ci_low": -6847.3372559055,
+      "incremental_net_revenue_ci_high": 7358.99082283464,
+      "projected_rollout_net_revenue": 666.5321522309778,
+      "campaign_cost": 4795.500000000001,
+      "roi": 0.06922089852937985,
+      "empirical_power": 0.4166666666666667,
+      "n_sims": 300,
+      "sim_mean_net_revenue": 185.66417795275362,
+      "sim_sd_net_revenue": 3385.772954030792,
+      "sim_prob_positive_revenue": 0.5233333333333333
+    },
+    {
+      "experiment_id": 2,
+      "source": "twin_simulation",
+      "strategy": "churn_risk",
+      "budget": 10000.0,
+      "seed": 42,
+      "n_targeted": 110,
+      "n_treatment": 55,
+      "n_control": 55,
+      "churn_rate_treatment": 0.2545454545454545,
+      "churn_rate_control": 0.45454545454545453,
+      "abs_churn_reduction": 0.2,
+      "p_value": 0.02834781188331892,
+      "incremental_net_revenue": 1229.9799999999993,
+      "incremental_net_revenue_ci_low": -3662.683999999996,
+      "incremental_net_revenue_ci_high": 6105.695499999997,
+      "projected_rollout_net_revenue": 2459.9599999999987,
+      "campaign_cost": 4451.12,
+      "roi": 0.27633045166160414,
+      "empirical_power": 0.8466666666666667,
+      "n_sims": 300,
+      "sim_mean_net_revenue": 2704.5557999999983,
+      "sim_sd_net_revenue": 2474.1678876828796,
+      "sim_prob_positive_revenue": 0.8733333333333333
+    },
+    {
+      "experiment_id": 3,
+      "source": "twin_simulation",
+      "strategy": "uplift_greedy",
+      "budget": 10000.0,
+      "seed": 42,
+      "n_targeted": 379,
+      "n_treatment": 190,
+      "n_control": 189,
+      "churn_rate_treatment": 0.3631578947368421,
+      "churn_rate_control": 0.48148148148148145,
+      "abs_churn_reduction": 0.11832358674463933,
+      "p_value": 0.0197040702104907,
+      "incremental_net_revenue": 3015.3466666666686,
+      "incremental_net_revenue_ci_low": -5936.921095238089,
+      "incremental_net_revenue_ci_high": 11954.716539682538,
+      "projected_rollout_net_revenue": 6014.823087719303,
+      "campaign_cost": 5064.32,
+      "roi": 0.5954099793588614,
+      "empirical_power": 0.7366666666666667,
+      "n_sims": 300,
+      "sim_mean_net_revenue": 6122.312450793649,
+      "sim_sd_net_revenue": 4975.174099476827,
+      "sim_prob_positive_revenue": 0.8866666666666667
+    },
+    {
+      "experiment_id": 4,
+      "source": "twin_simulation",
+      "strategy": "uplift_optimal",
+      "budget": 10000.0,
+      "seed": 42,
+      "n_targeted": 350,
+      "n_treatment": 175,
+      "n_control": 175,
+      "churn_rate_treatment": 0.35428571428571426,
+      "churn_rate_control": 0.56,
+      "abs_churn_reduction": 0.2057142857142858,
+      "p_value": 0.0001121049506513927,
+      "incremental_net_revenue": 11801.320000000007,
+      "incremental_net_revenue_ci_low": 3231.920500000002,
+      "incremental_net_revenue_ci_high": 20601.837999999996,
+      "projected_rollout_net_revenue": 23602.640000000014,
+      "campaign_cost": 4582.880000000001,
+      "roi": 2.5750881541737956,
+      "empirical_power": 0.7466666666666667,
+      "n_sims": 300,
+      "sim_mean_net_revenue": 6301.3058,
+      "sim_sd_net_revenue": 4425.356713258223,
+      "sim_prob_positive_revenue": 0.92
+    }
+  ],
+  "segments_test": [
+    {
+      "segment": "Persuadable",
+      "n": 624,
+      "avg_p_churn": 0.35837634731052304,
+      "avg_best_uplift": 0.1467907074207135,
+      "total_best_net": 23520.48619849249
+    },
+    {
+      "segment": "Not Eligible",
+      "n": 568,
+      "avg_p_churn": 0.16028301506741183,
+      "avg_best_uplift": 0.0,
+      "total_best_net": 0.0
+    },
+    {
+      "segment": "Sure Thing",
+      "n": 98,
+      "avg_p_churn": 0.11814649514702148,
+      "avg_best_uplift": 0.005463573915552599,
+      "total_best_net": 44.77218808956105
+    },
+    {
+      "segment": "Sleeping Dog",
+      "n": 74,
+      "avg_p_churn": 0.34543195092397794,
+      "avg_best_uplift": 0.0,
+      "total_best_net": 0.0
+    },
+    {
+      "segment": "Lost Cause",
+      "n": 45,
+      "avg_p_churn": 0.5287659547578326,
+      "avg_best_uplift": 0.008034743948368119,
+      "total_best_net": 27.16669052834933
+    }
+  ]
+}
