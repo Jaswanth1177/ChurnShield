@@ -1,0 +1,31 @@
+digraph churnshield {
+  rankdir=LR; fontname="Helvetica"; nodesep=0.35; ranksep=0.7;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#ffffff", color="#5f6368"];
+  edge [color="#5f6368", fontname="Helvetica", fontsize=9];
+
+  csv [label="IBM Telco CSV\n7,043 customers", shape=note, fillcolor="#fff8e1"];
+
+  subgraph cluster_batch { label="Batch pipeline  (python -m churnshield.pipeline run-all)"; style="rounded,dashed"; color="#9aa0a6";
+    prep [label="Clean + split\nfeature engineering"];
+    sim  [label="Campaign simulator\n(synthetic RCT +\nhidden ground truth)", fillcolor="#fce8e6"];
+    churn [label="Churn model\nLightGBM, PR-AUC", fillcolor="#e8f0fe"];
+    upl  [label="Uplift models\nT-Learner / X-Learner\nQini evaluation", fillcolor="#e8f0fe"];
+    score [label="Scorer\nrisk, uplift, best offer,\nsegment"];
+  }
+
+  pg [label="PostgreSQL\ncustomers · campaign_assignments\nsimulation_truth · model_scores\noptimization_runs · ab_experiments", shape=cylinder, fillcolor="#e6f4ea"];
+
+  subgraph cluster_api { label="FastAPI service"; style="rounded"; color="#9aa0a6";
+    api [label="/score  /customers\n/optimize  /experiments\n/metrics  /summary"];
+    opt [label="Offer optimiser\nPuLP / CBC MILP\nbudget · contact cap · ROI floor", fillcolor="#e6f4ea"];
+    ab  [label="A/B framework\nz-test · bootstrap CI\npower · sample size", fillcolor="#e6f4ea"];
+  }
+
+  ui [label="Streamlit dashboard\ncampaign management", fillcolor="#fef7e0"];
+
+  csv -> prep; prep -> pg [label="customers"];
+  pg -> sim; sim -> pg [label="assignments,\ntruth"];
+  pg -> churn; pg -> upl; churn -> score; upl -> score; score -> pg [label="model_scores"];
+  pg -> api; api -> opt; api -> ab; opt -> pg [label="runs"]; ab -> pg [label="experiments"];
+  api -> ui [dir=both, label="REST/JSON"];
+}
